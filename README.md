@@ -62,7 +62,16 @@ print(format_screening_report(report))
 
 ```bash
 python3 -m src.cli
+python3 -m src.cli --mode cam --pc-target 1e-5 --hbr-m 20 --lead-orbits 0.5,1.0,2.0
 ```
+
+### J2 Secular Propagation, Foster/Alfano 2D Pc & CAM Solver
+
+The `src.collision_prob` module adds:
+- First-order Brouwer/Vallado J2 secular propagation (`propagate_j2_secular`, `j2_secular_rates_rad_s`) and osculating `eci_to_kepler` conversion.
+- RTN-to-ECI covariance rotation (`rtn_to_eci_rotation`, `rtn_cov_to_eci`) and 2D B-plane projection (`project_to_encounter_plane`).
+- Foster/Alfano 2D collision probability (`compute_foster_pc`) using analytical `erf` reduction plus singularity-free trigonometric Simpson quadrature, and Alfano worst-case dilution `pc_max` (`compute_collision_probability`).
+- Minimum delta-V collision-avoidance maneuver trade-space solver (`solve_min_dv_cam`) comparing whitened optimal sensitivity burns against pure `+/-R`, `+/-T`, `+/-N` burns across lead times.
 
 ---
 
